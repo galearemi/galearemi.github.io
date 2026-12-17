@@ -12,6 +12,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rogue-sailing-team.com/">
 <link rel="canonical" href="https://rogue-sailing-team.com/">
+<link rel="alternate" hreflang="fr" href="https://rogue-sailing-team.com/">
+<link rel="alternate" hreflang="en" href="https://rogue-sailing-team.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://rogue-sailing-team.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -693,6 +696,9 @@ section.bloc{padding:88px 0}
     document.title = META[lang].title;
     var d = document.querySelector('meta[name="description"]'); if(d) d.setAttribute('content', META[lang].desc);
     var og = document.querySelector('meta[property="og:description"]'); if(og) og.setAttribute('content', META[lang].ogdesc);
+    var url = lang === 'en' ? 'https://rogue-sailing-team.com/?lang=en' : 'https://rogue-sailing-team.com/';
+    var can = document.querySelector('link[rel="canonical"]'); if(can) can.setAttribute('href', url);
+    var ogu = document.querySelector('meta[property="og:url"]'); if(ogu) ogu.setAttribute('content', url);
     document.getElementById('lang-fr').setAttribute('aria-pressed', lang === 'fr' ? 'true' : 'false');
     document.getElementById('lang-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
     try { localStorage.setItem('rst-lang', lang); } catch(e){}
